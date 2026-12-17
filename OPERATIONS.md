@@ -69,10 +69,27 @@ Se define en **un solo lugar del código** y **un lugar del panel**:
 - La URL del CSV está en `products-data.js` (y el fetch en `productos.html`).
 - El cliente edita los productos **directamente en la planilla**; los cambios
   aparecen en el sitio al recargar. No hace falta re-deploy.
+- Columnas usadas para identificar y clasificar cada producto:
+  - **`gtin`**: código GTIN del producto (se muestra como "Código GTIN" en la ficha). Si
+    está vacío, el dato no se muestra. El GLN es otro identificador (de ubicación/empresa):
+    una columna `gln` en la planilla **no** se muestra.
+  - **`tipo`**: `medicamento` o `dispositivo`. Define si el producto aparece en
+    "Especialidades Farmacéuticas" o en "Dispositivos Médicos" (las tarjetas del inicio abren
+    `productos.html?tipo=especialidades` y `productos.html?tipo=dispositivos`). Si falta la
+    columna, se toma como dispositivo solo cuando el principio activo dice "Dispositivo".
 
 ---
 
-## 3. Deploy
+## 3. WhatsApp (pie de página)
+
+- El botón de WhatsApp del pie de página apunta a `https://wa.me/WHATSAPP_NUMERO` en las 7
+  páginas. **Pendiente:** reemplazar `WHATSAPP_NUMERO` por el celular de Biofactor en formato
+  internacional, sin "+" ni espacios (para un celular de CABA: `54911` + 8 dígitos).
+  Buscar y reemplazar `WHATSAPP_NUMERO` en todos los `.html`.
+
+---
+
+## 4. Deploy
 
 - `git push` a `main` → Netlify deploya automáticamente.
 - Los Pull Requests generan **Deploy Previews** (entorno de prueba).

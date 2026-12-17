@@ -129,6 +129,14 @@
     </div>
   </section>
 
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 16px 32px; display: flex; justify-content: center;">
+    <div role="tablist" aria-label="Tipo de producto" style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; background: #F1F5F9; border: 1px solid rgba(11,19,31,0.06); border-radius: 100px; padding: 4px; max-width: 100%; box-sizing: border-box;">
+      <sc-for list="{{ tipoOptions }}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="border: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: 100px; background: {{ t.bg }}; color: {{ t.color }}; box-shadow: {{ t.shadow }}; transition: background 0.3s, color 0.3s;">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+
   <section id="catalog-wrap" style="max-width: 1280px; margin: 0 auto; padding: 16px 32px 96px 32px; display: flex; gap: 48px; align-items: flex-start; min-height: 70vh;">
 
     <div style="flex: 1; min-width: 0;">
@@ -202,11 +210,15 @@
             <h5 data-en="Storage" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6; margin: 0 0 8px 0;">Almacenamiento</h5>
             <p style="font-size: 15px; color: #0B131F; margin: 0; line-height: 1.7;">{{ selected.almacenamiento }}</p>
           </div>
-          <div style="height: 1px; background: rgba(11,19,31,0.08);"></div>
-          <div>
-            <h5 data-en="GLN Code" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6; margin: 0 0 8px 0;">Código GLN</h5>
-            <p style="display: inline-block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #3E4D5E; background: #ffffff; border: 1px solid rgba(11,19,31,0.05); padding: 8px 12px; border-radius: 8px; margin: 0; box-shadow: 0 1px 2px rgba(11,19,31,0.04);">{{ selected.gln }}</p>
-          </div>
+          <sc-if value="{{ selected.gtin }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              <div style="height: 1px; background: rgba(11,19,31,0.08);"></div>
+              <div>
+                <h5 style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6; margin: 0 0 8px 0;">{{ gtinLabel }}</h5>
+                <p style="display: inline-block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #3E4D5E; background: #ffffff; border: 1px solid rgba(11,19,31,0.05); padding: 8px 12px; border-radius: 8px; margin: 0; box-shadow: 0 1px 2px rgba(11,19,31,0.04);">{{ selected.gtin }}</p>
+              </div>
+            </div>
+          </sc-if>
         </div>
         <sc-if value="{{ selected.pdf }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top: 32px;">
@@ -233,9 +245,22 @@
         <div>
           <h3 data-en="Contact" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; color: #FAFBFD; font-size: 13px; text-transform: uppercase; letter-spacing: 0.2em; margin: 0 0 24px 0;">Contacto</h3>
           <div style="display: flex; flex-direction: column; gap: 14px;">
-            <span data-en-html="Estomba 1058, C1427COX,<br>Autonomous City of Buenos Aires, Argentina." style="font-size: 13px; line-height: 1.7; color: rgba(250,251,253,0.72);">Estomba 1058, C1427COX,<br>Cdad. Aut. de Buenos Aires, Argentina.</span>
-            <span style="font-size: 13px; color: rgba(250,251,253,0.72);">+54 11 4551 7110</span>
-            <span style="font-size: 13px; color: rgba(250,251,253,0.72);">info@biofactor.com.ar</span>
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px; color: rgba(250,251,253,0.55);"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span data-en-html="Estomba 1058, C1427COX,<br>Autonomous City of Buenos Aires, Argentina." style="font-size: 13px; line-height: 1.7; color: rgba(250,251,253,0.72);">Estomba 1058, C1427COX,<br>Cdad. Aut. de Buenos Aires, Argentina.</span>
+            </div>
+            <a href="tel:+541145517110" style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.7; color: rgba(250,251,253,0.72); text-decoration: none;" style-hover="color: #FAFBFD;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px; color: rgba(250,251,253,0.55);"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>+54 11 4551 7110</span>
+            </a>
+            <a href="mailto:info@biofactor.com.ar" style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.7; color: rgba(250,251,253,0.72); text-decoration: none;" style-hover="color: #FAFBFD;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px; color: rgba(250,251,253,0.55);"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <span>info@biofactor.com.ar</span>
+            </a>
+            <a href="https://wa.me/WHATSAPP_NUMERO" target="_blank" rel="noopener" data-whatsapp="true" aria-label="Escríbenos por WhatsApp" style="display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 6px; background: #25D366; color: #0B1F3A; font-size: 13px; font-weight: 600; padding: 10px 18px 10px 14px; border-radius: 100px; text-decoration: none; transition: background 0.3s;" style-hover="background: #1EBE5A; color: #0B1F3A;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
+              <span data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span>
+            </a>
           </div>
         </div>
         <div>
@@ -266,7 +291,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: 'es', confirmed: true, selectedTitle: null, searchTerm: '', category: null, filterOpen: false, remoteData: null };
+    this.state = { lang: 'es', confirmed: true, selectedTitle: null, searchTerm: '', category: null, tipo: null, filterOpen: false, remoteData: null };
   }
 
   // ---- Client-editable product catalog -------------------------------------------------
@@ -283,11 +308,32 @@ class Component extends DCLogic {
   componentDidMount() {
     let stored = 'es';
     try { stored = localStorage.getItem('bf_lang') || 'es'; } catch (e) {}
-    const patch = { lang: stored };
+    const patch = { lang: stored, tipo: this.readTipoParam() };
     try { if (!sessionStorage.getItem('isMedicalProfessional')) patch.confirmed = false; } catch (e) {}
     this.applyLang(stored);
     this.setState(patch);
     this.loadRemoteData();
+  }
+
+  // ?tipo=especialidades | ?tipo=dispositivos — lo usan las tarjetas "Especialidades Farmacéuticas"
+  // y "Dispositivos Médicos" del inicio para abrir el catálogo ya filtrado.
+  readTipoParam() {
+    try {
+      const v = (new URLSearchParams(window.location.search).get('tipo') || '').toLowerCase();
+      if (v.startsWith('disp')) return 'dispositivo';
+      if (v.startsWith('espec') || v.startsWith('medic')) return 'medicamento';
+    } catch (e) {}
+    return null;
+  }
+
+  setTipo(tipo) {
+    try {
+      const url = new URL(window.location.href);
+      if (tipo) url.searchParams.set('tipo', tipo === 'dispositivo' ? 'dispositivos' : 'especialidades');
+      else url.searchParams.delete('tipo');
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+    this.setState({ tipo: tipo, selectedTitle: null });
   }
 
   async loadRemoteData() {
@@ -331,78 +377,78 @@ class Component extends DCLogic {
     // Datos de respaldo embebidos — se usan si el Google Sheet no está configurado o falla la carga.
     this._data = [
       { key: 'hema', category: { es: 'Hematología', en: 'Hematology' }, items: [
-        { title: 'Aimafix', status: 'new', gln: '7790000000101',
+        { title: 'Aimafix', status: 'new',
           principio: { es: 'Factor IX de coagulación humano', en: 'Human coagulation Factor IX' },
           presentacion: { es: 'Vial liofilizado + diluyente', en: 'Lyophilized vial + diluent' },
           indicaciones: { es: 'Tratamiento y profilaxis de hemorragias en pacientes con Hemofilia B.', en: 'Treatment and prophylaxis of hemorrhages in patients with Hemophilia B.' },
           almacenamiento: { es: 'Refrigeración (2 °C – 8 °C)', en: 'Refrigeration (2 °C – 8 °C)' } },
-        { title: 'AT III Kedrion', gln: '7790000000102',
+        { title: 'AT III Kedrion',
           principio: { es: 'Antitrombina III humana', en: 'Human Antithrombin III' },
           presentacion: { es: 'Vial inyectable', en: 'Injectable vial' },
           indicaciones: { es: 'Déficit congénito o adquirido de Antitrombina III.', en: 'Congenital or acquired Antithrombin III deficiency.' },
           almacenamiento: { es: 'Refrigeración (2 °C – 8 °C)', en: 'Refrigeration (2 °C – 8 °C)' } },
-        { title: 'Bolsas de Sangre (TRO-DONEX)', gln: '7790000000103',
+        { title: 'Bolsas de Sangre (TRO-DONEX)', tipo: 'dispositivo',
           principio: { es: 'N/A (Dispositivo)', en: 'N/A (Device)' },
           presentacion: { es: 'Bolsas estériles, múltiples formatos', en: 'Sterile bags, multiple formats' },
           indicaciones: { es: 'Recolección y almacenamiento de sangre.', en: 'Blood collection and storage.' },
           almacenamiento: { es: 'Temperatura ambiente controlada', en: 'Controlled room temperature' } },
-        { title: 'Emoclot', gln: '7790000000104',
+        { title: 'Emoclot',
           principio: { es: 'Factor VIII de coagulación derivado del plasma', en: 'Plasma-derived coagulation Factor VIII' },
           presentacion: { es: 'Vial inyectable', en: 'Injectable vial' },
           indicaciones: { es: 'Hemofilia A y enfermedad de von Willebrand.', en: 'Hemophilia A and von Willebrand disease.' },
           almacenamiento: { es: 'Refrigeración', en: 'Refrigeration' } },
-        { title: 'Emosint', gln: '7790000000105',
+        { title: 'Emosint',
           principio: { es: 'Desmopresina Acetato', en: 'Desmopressin Acetate' },
           presentacion: { es: 'Ampollas', en: 'Ampoules' },
           indicaciones: { es: 'Manejo de episodios hemorrágicos en hemofilia leve.', en: 'Management of bleeding episodes in mild hemophilia.' },
           almacenamiento: { es: 'Refrigeración', en: 'Refrigeration' } },
-        { title: 'IG Vena', gln: '7790000000106',
+        { title: 'IG Vena',
           principio: { es: 'Inmunoglobulina humana normal intravenosa', en: 'Normal human intravenous immunoglobulin' },
           presentacion: { es: 'Solución inyectable', en: 'Injectable solution' },
           indicaciones: { es: 'Inmunodeficiencias primarias y secundarias.', en: 'Primary and secondary immunodeficiencies.' },
           almacenamiento: { es: 'Conservar a menos de 25 °C', en: 'Store below 25 °C' } },
-        { title: 'Immunorho', gln: '7790000000107',
+        { title: 'Immunorho',
           principio: { es: 'Inmunoglobulina humana anti-D', en: 'Human anti-D immunoglobulin' },
           presentacion: { es: 'Jeringa prellenada', en: 'Pre-filled syringe' },
           indicaciones: { es: 'Profilaxis de inmunización al antígeno D (Rh0).', en: 'Prophylaxis of immunization to the D (Rh0) antigen.' },
           almacenamiento: { es: 'Refrigeración (2 °C – 8 °C)', en: 'Refrigeration (2 °C – 8 °C)' } },
-        { title: 'Uman Albumin', gln: '7790000000108',
+        { title: 'Uman Albumin',
           principio: { es: 'Albúmina humana', en: 'Human albumin' },
           presentacion: { es: 'Solución 20 %', en: '20 % solution' },
           indicaciones: { es: 'Mantenimiento del volumen sanguíneo.', en: 'Maintenance of blood volume.' },
           almacenamiento: { es: 'Menor a 30 °C. No congelar.', en: 'Below 30 °C. Do not freeze.' } },
-        { title: 'Uman Complex', gln: '7790000000109',
+        { title: 'Uman Complex',
           principio: { es: 'Complejo Protrombínico humano', en: 'Human Prothrombin Complex' },
           presentacion: { es: 'Vial inyectable', en: 'Injectable vial' },
           indicaciones: { es: 'Reversión rápida de antagonistas de vitamina K.', en: 'Rapid reversal of vitamin K antagonists.' },
           almacenamiento: { es: 'Refrigeración (2 °C – 8 °C)', en: 'Refrigeration (2 °C – 8 °C)' } }
       ]},
       { key: 'resp', category: { es: 'Respiratoria', en: 'Respiratory' }, items: [
-        { title: 'Airbude HFA', status: 'coming_soon', gln: '7790000000201',
+        { title: 'Airbude HFA', status: 'coming_soon',
           principio: { es: 'Budesonida', en: 'Budesonide' },
           presentacion: { es: 'Aerosol inhalatorio', en: 'Inhalation aerosol' },
           indicaciones: { es: 'Tratamiento de mantenimiento del asma.', en: 'Asthma maintenance treatment.' },
           almacenamiento: { es: 'Temperatura ambiente', en: 'Room temperature' } },
-        { title: 'Airsalbu', gln: '7790000000202',
+        { title: 'Airsalbu',
           principio: { es: 'Salbutamol', en: 'Salbutamol' },
           presentacion: { es: 'Aerosol inhalatorio', en: 'Inhalation aerosol' },
           indicaciones: { es: 'Alivio rápido del broncoespasmo.', en: 'Rapid relief of bronchospasm.' },
           almacenamiento: { es: 'Temperatura ambiente', en: 'Room temperature' } },
-        { title: 'MaxAir (Aerocámaras)', gln: '7790000000203',
+        { title: 'MaxAir (Aerocámaras)', tipo: 'dispositivo',
           principio: { es: 'Cámara espaciadora valvulada', en: 'Valved spacer chamber' },
           presentacion: { es: 'Unidad individual', en: 'Individual unit' },
           indicaciones: { es: 'Asistencia en la aplicación de aerosoles inhalatorios.', en: 'Assistance in the administration of inhaled aerosols.' },
           almacenamiento: { es: 'Conservar limpia y seca', en: 'Keep clean and dry' } }
       ]},
       { key: 'cardio', category: { es: 'Cardiología', en: 'Cardiology' }, items: [
-        { title: 'Streptofactor', gln: '7790000000301',
+        { title: 'Streptofactor',
           principio: { es: 'Estreptoquinasa', en: 'Streptokinase' },
           presentacion: { es: 'Vial liofilizado', en: 'Lyophilized vial' },
           indicaciones: { es: 'Infarto agudo de miocardio, trombosis venosa profunda.', en: 'Acute myocardial infarction, deep vein thrombosis.' },
           almacenamiento: { es: 'Refrigeración', en: 'Refrigeration' } }
       ]},
       { key: 'analg', category: { es: 'Analgésico / Antiinflamatorio', en: 'Analgesic / Anti-inflammatory' }, items: [
-        { title: 'Vitabren', gln: '7790000000401',
+        { title: 'Vitabren',
           principio: { es: 'Ibuprofeno IV', en: 'IV Ibuprofen' },
           presentacion: { es: 'Solución inyectable', en: 'Injectable solution' },
           indicaciones: { es: 'Tratamiento del dolor agudo moderado a severo.', en: 'Treatment of moderate to severe acute pain.' },
@@ -415,7 +461,8 @@ class Component extends DCLogic {
   renderVals() {
     const L = this.state.lang;
     const data = this.getData();
-    const { selectedTitle, searchTerm, category, filterOpen, confirmed } = this.state;
+    const { selectedTitle, searchTerm, category, tipo, filterOpen, confirmed } = this.state;
+    const tipoOf = (it) => it.tipo || 'medicamento';
     const term = searchTerm.trim().toLowerCase();
 
     const catName = (c) => c.category[L] || c.category.es;
@@ -430,7 +477,7 @@ class Component extends DCLogic {
       const hit = c.items.find((it) => it.title === selectedTitle);
       if (hit) {
         selected = {
-          title: hit.title, cat: catName(c), gln: hit.gln, image: hit.image || '', pdf: hit.pdf || '',
+          title: hit.title, cat: catName(c), gtin: hit.gtin || '', image: hit.image || '', pdf: hit.pdf || '',
           principio: hit.principio[L] || hit.principio.es,
           presentacion: hit.presentacion[L] || hit.presentacion.es,
           indicaciones: hit.indicaciones[L] || hit.indicaciones.es,
@@ -445,6 +492,7 @@ class Component extends DCLogic {
       .map((c) => ({
         category: catName(c),
         items: c.items
+          .filter((it) => !tipo || tipoOf(it) === tipo)
           .filter((it) => !term || match(it, c))
           .map((it) => {
             const isSel = it.title === selectedTitle;
@@ -478,6 +526,22 @@ class Component extends DCLogic {
         pick: () => this.setState({ category: o.val, filterOpen: false })
       }));
 
+    const tipoOptions = [
+      { val: null, label: L === 'en' ? 'All products' : 'Todos los productos' },
+      { val: 'medicamento', label: L === 'en' ? 'Pharmaceutical Specialties' : 'Especialidades Farmacéuticas' },
+      { val: 'dispositivo', label: L === 'en' ? 'Medical Devices' : 'Dispositivos Médicos' }
+    ].map((o) => {
+      const on = o.val === tipo;
+      return {
+        label: o.label,
+        selected: on ? 'true' : 'false',
+        bg: on ? '#FFFFFF' : 'transparent',
+        color: on ? '#0B131F' : '#3E4D5E',
+        shadow: on ? '0 1px 2px rgba(11,19,31,0.12)' : 'none',
+        pick: () => this.setTipo(o.val)
+      };
+    });
+
     const activeCatName = category ? catName(data.find((c) => c.key === category)) : null;
 
     const tk = { bg: '#FFFFFF', color: '#0B131F', shadow: '0 1px 2px rgba(11,19,31,0.12)' };
@@ -505,6 +569,8 @@ class Component extends DCLogic {
       filterBg: category ? 'rgba(225,29,72,0.08)' : '#FAFBFD',
       filterColor: category ? '#E11D48' : '#3E4D5E',
       filterOptions,
+      tipoOptions,
+      gtinLabel: L === 'en' ? 'GTIN Code' : 'Código GTIN',
       filteredCategories,
       noResults: filteredCategories.length === 0,
       noResultsTitle: L === 'en' ? 'No results found' : 'No se encontraron resultados',
