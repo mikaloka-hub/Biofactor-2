@@ -69,10 +69,45 @@ Se define en **un solo lugar del código** y **un lugar del panel**:
 - La URL del CSV está en `products-data.js` (y el fetch en `productos.html`).
 - El cliente edita los productos **directamente en la planilla**; los cambios
   aparecen en el sitio al recargar. No hace falta re-deploy.
+- Columnas usadas para identificar y clasificar cada producto:
+  - **`gtin`**: código GTIN del producto (se muestra como "Código GTIN" en la ficha). Si
+    está vacío, el dato no se muestra. El GLN es otro identificador (de ubicación/empresa):
+    una columna `gln` en la planilla **no** se muestra.
+  - **`tipo`**: `medicamento` o `dispositivo`. Define si el producto aparece en
+    "Especialidades Farmacéuticas" o en "Dispositivos Médicos" (las tarjetas del inicio abren
+    `productos.html?tipo=especialidades` y `productos.html?tipo=dispositivos`). Si falta la
+    columna, se toma como dispositivo solo cuando el principio activo dice "Dispositivo".
 
 ---
 
-## 3. Deploy
+## 3. WhatsApp (pie de página)
+
+- El botón de WhatsApp del pie de página (7 páginas) apunta a `https://wa.me/5491166075591`
+  (+54 9 11 6607-5591, perfil de WhatsApp Business "Laboratorio Biofactor"). Para cambiarlo,
+  buscar y reemplazar `5491166075591` en todos los `.html` (formato internacional, sin "+"
+  ni espacios).
+
+---
+
+## 4. Licenciantes (Google Sheets)
+
+- La tabla "Socios Actuales" de `licencias.html` funciona igual que el catálogo: lee una
+  **planilla de Google publicada como CSV**, así el cliente agrega o cambia licenciantes sin
+  re-deploy.
+- Columnas (fila 1 de la planilla, en minúsculas): `empresa`, `web`, `logo_url`, `direccion`.
+  - `web`: URL completa (`https://…`).
+  - `logo_url`: URL de una imagen. Sirve el link "Compartir" de Google Drive (el archivo debe
+    estar compartido como "Cualquier persona con el enlace").
+  - Una celda vacía se muestra como "—".
+- Plantilla inicial: `licenciantes_template.csv` (Archivo → Importar en Google Sheets).
+- Para conectarla: Archivo → Compartir → Publicar en la web → la pestaña → "Valores
+  separados por comas (.csv)" → copiar la URL en `LICENSORS_CSV_URL` dentro de
+  `licencias.html`. Mientras esté vacía (o si la planilla falla), la página usa la lista
+  embebida en el mismo archivo.
+
+---
+
+## 5. Deploy
 
 - `git push` a `main` → Netlify deploya automáticamente.
 - Los Pull Requests generan **Deploy Previews** (entorno de prueba).
