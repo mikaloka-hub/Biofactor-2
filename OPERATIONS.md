@@ -82,14 +82,32 @@ Se define en **un solo lugar del código** y **un lugar del panel**:
 
 ## 3. WhatsApp (pie de página)
 
-- El botón de WhatsApp del pie de página apunta a `https://wa.me/WHATSAPP_NUMERO` en las 7
-  páginas. **Pendiente:** reemplazar `WHATSAPP_NUMERO` por el celular de Biofactor en formato
-  internacional, sin "+" ni espacios (para un celular de CABA: `54911` + 8 dígitos).
-  Buscar y reemplazar `WHATSAPP_NUMERO` en todos los `.html`.
+- El botón de WhatsApp del pie de página (7 páginas) apunta a `https://wa.me/5491166075591`
+  (+54 9 11 6607-5591, perfil de WhatsApp Business "Laboratorio Biofactor"). Para cambiarlo,
+  buscar y reemplazar `5491166075591` en todos los `.html` (formato internacional, sin "+"
+  ni espacios).
 
 ---
 
-## 4. Deploy
+## 4. Licenciantes (Google Sheets)
+
+- La tabla "Socios Actuales" de `licencias.html` funciona igual que el catálogo: lee una
+  **planilla de Google publicada como CSV**, así el cliente agrega o cambia licenciantes sin
+  re-deploy.
+- Columnas (fila 1 de la planilla, en minúsculas): `empresa`, `web`, `logo_url`, `direccion`.
+  - `web`: URL completa (`https://…`).
+  - `logo_url`: URL de una imagen. Sirve el link "Compartir" de Google Drive (el archivo debe
+    estar compartido como "Cualquier persona con el enlace").
+  - Una celda vacía se muestra como "—".
+- Plantilla inicial: `licenciantes_template.csv` (Archivo → Importar en Google Sheets).
+- Para conectarla: Archivo → Compartir → Publicar en la web → la pestaña → "Valores
+  separados por comas (.csv)" → copiar la URL en `LICENSORS_CSV_URL` dentro de
+  `licencias.html`. Mientras esté vacía (o si la planilla falla), la página usa la lista
+  embebida en el mismo archivo.
+
+---
+
+## 5. Deploy
 
 - `git push` a `main` → Netlify deploya automáticamente.
 - Los Pull Requests generan **Deploy Previews** (entorno de prueba).
