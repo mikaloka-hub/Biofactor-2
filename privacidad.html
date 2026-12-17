@@ -31,6 +31,26 @@
     }
     @media (max-width: 520px) { [data-split-grid] { grid-template-columns: 1fr !important; } }
   </style>
+  <!-- Mobile v2 (rediseño mobile, dic 2026): todo vive bajo max-width 860px; el escritorio no cambia.
+       Paleta tomada del logo: azul #477ABC / azul profundo #1B3A66 / rojo #EF3445 (solo acentos), tinta #14202E, gris #5B6B7C. -->
+  <style id="mobile-v2">
+    .m-only { display: none; }
+    @media (max-width: 860px) {
+      .m-only { display: block; }
+      /* Sin etiquetas en mayúsculas espaciadas sobre cada título */
+      [data-eyebrow] { display: none !important; }
+      /* Títulos con peso: el 300 se pierde en pantallas chicas */
+      h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em !important; }
+      /* Ritmo vertical de teléfono, no de escritorio */
+      section[style*="padding: 128px 0"] { padding: 56px 0 !important; }
+      section[style*="padding: 128px 32px"] { padding: 56px 24px !important; }
+      section[style*="padding: 96px 0"] { padding: 48px 0 !important; }
+      section[style*="padding: 96px 32px"] { padding: 48px 24px !important; }
+      [data-media-card] { height: 220px !important; border-radius: 4px !important; }
+      /* Enlaces de texto de 13px pasan a botones de 48px */
+      [data-arrowlink] { display: flex !important; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 48px; margin-top: 8px !important; padding: 12px 20px; border: 1px solid currentColor; border-radius: 4px; font-size: 15px !important; font-weight: 600 !important; }
+    }
+  </style>
 </helmet>
 
 <div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #FAFBFD; color: #3E4D5E; min-width: 320px;" data-screen-label="Licencias">

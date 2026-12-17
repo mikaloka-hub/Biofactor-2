@@ -66,6 +66,73 @@
       #farmacovigilancia { grid-template-columns: 1fr !important; }
     }
   </style>
+  <!-- Mobile v2 (rediseño mobile, dic 2026): todo vive bajo max-width 860px; el escritorio no cambia.
+       Paleta tomada del logo: azul #477ABC / azul profundo #1B3A66 / rojo #EF3445 (solo acentos), tinta #14202E, gris #5B6B7C. -->
+  <style id="mobile-v2">
+    .m-only { display: none; }
+    @media (max-width: 860px) {
+      .m-only { display: block; }
+      /* Sin etiquetas en mayúsculas espaciadas sobre cada título */
+      [data-eyebrow] { display: none !important; }
+      /* Títulos con peso: el 300 se pierde en pantallas chicas */
+      h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em !important; }
+      /* Ritmo vertical de teléfono, no de escritorio */
+      section[style*="padding: 128px 0"] { padding: 56px 0 !important; }
+      section[style*="padding: 128px 32px"] { padding: 56px 24px !important; }
+      section[style*="padding: 96px 0"] { padding: 48px 0 !important; }
+      section[style*="padding: 96px 32px"] { padding: 48px 24px !important; }
+      [data-media-card] { height: 220px !important; border-radius: 4px !important; }
+      /* Enlaces de texto de 13px pasan a botones de 48px */
+      [data-arrowlink] { display: flex !important; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 48px; margin-top: 8px !important; padding: 12px 20px; border: 1px solid currentColor; border-radius: 4px; font-size: 15px !important; font-weight: 600 !important; }
+    }
+  </style>
+  <style id="mobile-v2-inicio">
+    @media (max-width: 860px) {
+      /* Hero: sin render 3D; bloque azul del logo con el índice de áreas */
+      #hero > img, #hero > div[style*="linear-gradient"] { display: none !important; }
+      #hero { background: #1B3A66 !important; min-height: 0 !important; border-top: 4px solid #EF3445; }
+      #hero-inner { padding: 40px 24px 40px 24px !important; }
+      #hero h1 { font-size: 32px !important; line-height: 1.15 !important; text-shadow: none !important; margin-bottom: 16px !important; }
+      #hero p { font-size: 16px !important; color: #C9D6EA !important; text-shadow: none !important; }
+      #hero-cta { margin-top: 28px !important; gap: 12px !important; }
+      #hero-cta a { flex: 1 1 100% !important; justify-content: center !important; border-radius: 4px !important; padding: 14px 20px !important; font-weight: 600 !important; box-shadow: none !important; }
+      #hero-cta a:first-child { background: #FFFFFF !important; color: #1B3A66 !important; }
+      #m-areas { margin-top: 32px; border-top: 1px solid rgba(255,255,255,0.24); }
+      #m-areas p.m-areas-label { font-size: 13px !important; font-weight: 600; color: #C9D6EA !important; margin: 16px 0 4px 0 !important; }
+      #m-areas a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid rgba(255,255,255,0.16); color: #FFFFFF; font-size: 17px; font-weight: 500; text-decoration: none; }
+      #m-areas a svg { flex-shrink: 0; opacity: 0.7; }
+
+      /* Propósito: fuera la foto de stock repetida */
+      #proposito { background: #FFFFFF !important; }
+      #proposito > div { gap: 0 !important; padding: 0 24px !important; }
+      #proposito [data-media-card] { display: none !important; }
+      #proposito h2, #soluciones h2, #licencias h2 { font-size: 28px !important; line-height: 1.2 !important; margin-bottom: 20px !important; }
+
+      /* Soluciones: de tarjetas con foto a un índice plano */
+      #soluciones { background: #F3F5F8 !important; }
+      #soluciones > div { padding: 0 24px !important; }
+      #soluciones > div > div:first-child { margin-bottom: 8px !important; }
+      #bento-grid { gap: 0 !important; }
+      #bento-grid > div { background: transparent !important; border: 0 !important; border-top: 1px solid #DDE3EB !important; border-radius: 0 !important; box-shadow: none !important; padding: 28px 0 !important; }
+      #bento-grid > div > div[style*="position: absolute"] { display: none !important; }
+      #bento-grid > div > div { min-height: 0 !important; max-width: none !important; }
+      #bento-grid h3 { font-size: 24px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #14202E !important; margin-bottom: 12px !important; }
+      #bento-grid p { color: #5B6B7C !important; margin-bottom: 16px !important; }
+      #bento-grid a { color: #1B3A66 !important; }
+      #farmacovigilancia a[href="farmacovigilancia.html"] { display: flex !important; justify-content: center; min-height: 48px; box-sizing: border-box; width: 100%; border-radius: 4px !important; border-color: #1B3A66 !important; background: transparent !important; box-shadow: none !important; font-size: 15px !important; font-weight: 600 !important; }
+
+      /* Licencias: fondo claro, sin buque de stock, con los laboratorios licenciantes reales */
+      #licencias { background: #FFFFFF !important; }
+      #licencias > div { gap: 0 !important; padding: 0 24px !important; }
+      #licencias [data-media-card] { display: none !important; }
+      #licencias h2 { color: #14202E !important; }
+      #licencias p { color: #5B6B7C !important; }
+      #licencias a[data-arrowlink] { color: #1B3A66 !important; }
+      #m-partners { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #DDE3EB; border: 1px solid #DDE3EB; margin-top: 28px; }
+      #m-partners div { background: #FFFFFF; height: 84px; display: flex; align-items: center; justify-content: center; padding: 12px; }
+      #m-partners img { max-width: 100%; max-height: 40px; width: auto; height: auto; }
+    }
+  </style>
 </helmet>
 
 <div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #FAFBFD; color: #3E4D5E; min-width: 320px;" data-screen-label="Inicio">
@@ -132,6 +199,14 @@
         <h1 data-reveal="1" data-en-html="Pharmaceutical innovation <br>in service of health" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.035em; color: #FFFFFF; margin: 0 0 28px 0; text-shadow: 0 2px 28px rgba(11,31,58,0.35);">Innovación farmacéutica <br>al servicio de la salud</h1>
         <p data-reveal="2" style="font-size: 20px; line-height: 1.6; font-weight: 400; color: rgba(255,255,255,0.92); max-width: 640px; margin: 0; text-shadow: 0 1px 16px rgba(11,31,58,0.45);" data-en="We connect health institutions with the most advanced therapies and medical devices, ensuring safe, ethical access to high-complexity treatments.">Conectamos a las instituciones de salud con las terapias y dispositivos médicos más avanzados, garantizando un acceso seguro y ético a tratamientos de alta complejidad.</p>
       </div>
+      <nav id="m-areas" class="m-only" aria-label="Áreas terapéuticas">
+          <p class="m-areas-label" data-en="Therapeutic areas">Áreas terapéuticas</p>
+          <a href="productos.html?tipo=especialidades"><span data-en="Hematology">Hematología</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+          <a href="productos.html?tipo=especialidades"><span data-en="Respiratory">Respiratoria</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+          <a href="productos.html?tipo=especialidades"><span data-en="Cardiology">Cardiología</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+          <a href="productos.html?tipo=especialidades"><span data-en="Pain and inflammation">Analgesia y antiinflamatorios</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+          <a href="productos.html?tipo=dispositivos"><span data-en="Medical devices">Dispositivos médicos</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      </nav>
       <div id="hero-cta" data-reveal="3" style="margin-top: auto; align-self: flex-end; display: flex; gap: 16px; flex-wrap: wrap; background: rgba(11,19,31,0.30); border: 1px solid rgba(250,251,253,0.10); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 20px; padding: 14px;">
         <a href="productos.html" data-en="View Catalog" style="display: inline-flex; align-items: center; gap: 10px; background: #E11D48; color: #ffffff; padding: 16px 40px; border-radius: 12px; font-size: 15px; font-weight: 500; text-decoration: none; box-shadow: 0 8px 24px rgba(225,29,72,0.35); transition: background 0.3s, transform 0.3s;" style-hover="background: #BE123C; transform: translateY(-2px);">Ver Catálogo</a>
         <a href="contacto.html" data-en="Contact" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(250,251,253,0.10); border: 1px solid rgba(250,251,253,0.28); color: #FAFBFD; padding: 16px 40px; border-radius: 12px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background 0.3s;" style-hover="background: rgba(250,251,253,0.20);">Contacto</a>
@@ -146,7 +221,7 @@
         <img src="assets/equipo.jpg" alt="Equipo médico" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.92; filter: grayscale(20%);">
       </div>
       <div data-reveal style="max-width: 560px;">
-        <span data-en="Our Purpose" style="display: block; color: #2563EB; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestro Propósito</span>
+        <span data-eyebrow="true" data-en="Our Purpose" style="display: block; color: #2563EB; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestro Propósito</span>
         <h2 data-en="Two decades of access to high-complexity treatments" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.03em; color: #0B131F; margin: 0 0 32px 0;">Dos décadas de acceso a tratamientos de alta complejidad</h2>
         <p data-en="With over two decades of experience, Biofactor is a regional reference in the commercialization of high-quality medicinal specialties. Our focus is on access to high-cost treatments and medication for critical emergencies." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0 0 24px 0;">Con más de dos décadas de trayectoria, Biofactor es un referente regional en la comercialización de especialidades medicinales de alta calidad. Nuestro enfoque se centra en el acceso a tratamientos de alto costo y medicación para emergencias críticas.</p>
         <p data-en="We keep expanding our reach through strategic alliances with global licensors who trust our operational capacity and professional ethics." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0 0 24px 0;">Actualmente, seguimos expandiendo nuestras fronteras gracias a alianzas estratégicas con licenciatarios globales que confían en nuestra capacidad operativa y ética profesional.</p>
@@ -159,7 +234,7 @@
   <section id="soluciones" style="padding: 128px 0; background: #FAFBFD;">
     <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px;">
       <div data-reveal style="max-width: 720px; margin-bottom: 80px;">
-        <span data-en="Our Solutions" style="display: block; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestras Soluciones</span>
+        <span data-eyebrow="true" data-en="Our Solutions" style="display: block; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestras Soluciones</span>
         <h2 data-en="Therapies that make a difference." style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.03em; color: #0B131F; margin: 0;">Terapias que marcan la diferencia.</h2>
       </div>
 
@@ -205,10 +280,16 @@
   <section id="licencias" style="padding: 128px 0; background: #0B1F3A; overflow: hidden;">
     <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 80px; align-items: center;">
       <div data-reveal>
-        <span data-en="Expansion" style="display: block; color: #6D9BF2; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Expansión</span>
+        <span data-eyebrow="true" data-en="Expansion" style="display: block; color: #6D9BF2; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Expansión</span>
         <h2 data-en="Representation of excellence." style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.03em; color: #FAFBFD; margin: 0 0 32px 0;">Representación de excelencia.</h2>
         <p data-en="We aim to expand our borders by representing international pharmaceutical companies that wish to introduce their cutting-edge solutions to the region with an ethical, reliable partner." style="font-size: 15px; line-height: 1.7; color: rgba(250,251,253,0.65); margin: 0 0 32px 0; max-width: 520px;">Buscamos expandir nuestras fronteras representando a compañías farmacéuticas internacionales que deseen introducir sus soluciones de vanguardia en la región con un socio ético y confiable.</p>
         <a href="licencias.html" data-arrowlink="true" data-en="Licensing &amp; Business" style="display: inline-flex; align-items: center; gap: 8px; color: #6D9BF2; font-size: 13px; font-weight: 500; text-decoration: none;" style-hover="color: #93B4F5;">Licencias y Negocios</a>
+        <div id="m-partners" class="m-only" aria-label="Laboratorios licenciantes">
+          <div><img src="assets/Kedrion_Logo.png" alt="Kedrion Biopharma" loading="lazy"></div>
+          <div><img src="assets/Troge_Logo.png" alt="Troge Medical" loading="lazy"></div>
+          <div><img src="assets/Karma_Logo.png" alt="Karma Pharmatech" loading="lazy"></div>
+          <div><img src="assets/Aldo-Union_Logo.png" alt="Aldo-Unión" loading="lazy"></div>
+        </div>
       </div>
       <div data-reveal data-media-card="true" style="position: relative; height: 460px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(250,251,253,0.1);">
         <img src="assets/Logistics.jpg" alt="Alianzas estratégicas" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9;">

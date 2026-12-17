@@ -31,6 +31,26 @@
     }
     @media (max-width: 520px) { [data-split-grid] { grid-template-columns: 1fr !important; } }
   </style>
+  <!-- Mobile v2 (rediseño mobile, dic 2026): todo vive bajo max-width 860px; el escritorio no cambia.
+       Paleta tomada del logo: azul #477ABC / azul profundo #1B3A66 / rojo #EF3445 (solo acentos), tinta #14202E, gris #5B6B7C. -->
+  <style id="mobile-v2">
+    .m-only { display: none; }
+    @media (max-width: 860px) {
+      .m-only { display: block; }
+      /* Sin etiquetas en mayúsculas espaciadas sobre cada título */
+      [data-eyebrow] { display: none !important; }
+      /* Títulos con peso: el 300 se pierde en pantallas chicas */
+      h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em !important; }
+      /* Ritmo vertical de teléfono, no de escritorio */
+      section[style*="padding: 128px 0"] { padding: 56px 0 !important; }
+      section[style*="padding: 128px 32px"] { padding: 56px 24px !important; }
+      section[style*="padding: 96px 0"] { padding: 48px 0 !important; }
+      section[style*="padding: 96px 32px"] { padding: 48px 24px !important; }
+      [data-media-card] { height: 220px !important; border-radius: 4px !important; }
+      /* Enlaces de texto de 13px pasan a botones de 48px */
+      [data-arrowlink] { display: flex !important; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 48px; margin-top: 8px !important; padding: 12px 20px; border: 1px solid currentColor; border-radius: 4px; font-size: 15px !important; font-weight: 600 !important; }
+    }
+  </style>
 </helmet>
 
 <div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #FAFBFD; color: #3E4D5E; min-width: 320px;" data-screen-label="Nosotros">
@@ -96,7 +116,7 @@
   <section style="padding: 96px 0; background: #F1F5F9;">
     <div data-split-grid style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 80px; align-items: center;">
       <div data-reveal style="max-width: 560px;">
-        <span data-en="Our Story" style="display: block; color: #2563EB; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestra Historia</span>
+        <span data-eyebrow="true" data-en="Our Story" style="display: block; color: #2563EB; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestra Historia</span>
         <h2 data-en-html="Global Reach,<br>Local Compliance" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.03em; color: #0B131F; margin: 0 0 32px 0;">Alcance Global,<br>Cumplimiento Local</h2>
         <p data-en="We are a laboratory headquartered in Buenos Aires with solid connections across Europe, Asia and the Americas. We launch biological and synthetic medicines in strict compliance with current official regulations." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0 0 24px 0;">Somos un laboratorio con sede en Buenos Aires y sólidas conexiones en Europa, Asia y las Américas. Lanzamos medicamentos biológicos y de síntesis en estricto cumplimiento con las regulaciones oficiales vigentes.</p>
         <p data-en="We hold licenses from top-tier multinational laboratories, ensuring that cutting-edge treatments reach the professionals who need them." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0;">Contamos con licencias de laboratorios multinacionales de primer nivel, asegurando que los tratamientos de vanguardia lleguen a las manos de los profesionales que los necesitan.</p>
@@ -110,7 +130,7 @@
   <section style="padding: 128px 0; background: #FAFBFD;">
     <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px;">
       <div data-reveal style="max-width: 720px; margin-bottom: 80px;">
-        <span data-en="Our Pillars" style="display: block; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestros Pilares</span>
+        <span data-eyebrow="true" data-en="Our Pillars" style="display: block; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Nuestros Pilares</span>
         <h2 data-en="Corporate Excellence" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.03em; color: #0B131F; margin: 0;">Excelencia Corporativa</h2>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
