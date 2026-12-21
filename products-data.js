@@ -56,6 +56,16 @@ export function normalizeImageUrl(url) {
   return u;
 }
 
+// Clasifica cada producto como "medicamento" (Especialidades Farmacéuticas) o "dispositivo"
+// (Dispositivos Médicos), a partir de la columna opcional "tipo" de la planilla.
+// Si la planilla todavía no tiene esa columna, se usa como respaldo el principio activo
+// cuando dice "Dispositivo" (ej. "N/A (Dispositivo)").
+export function normalizeTipo(tipo, principioEs) {
+  const t = (tipo || '').trim().toLowerCase();
+  if (t) return t.startsWith('disp') ? 'dispositivo' : 'medicamento';
+  return /dispositivo/i.test(principioEs || '') ? 'dispositivo' : 'medicamento';
+}
+
 // Groups flat sheet rows (one per product) into the category/items tree productos.html renders,
 // preserving the order categories and items first appear in.
 export function rowsToCategories(records) {
@@ -71,7 +81,10 @@ export function rowsToCategories(records) {
       title: r.title,
       status: (r.status || '').trim() || undefined,
       pdf: (r.pdf_url || '').trim(),
-      gln: r.gln || '',
+      // GTIN (código de producto). Es un dato distinto del GLN (código de ubicación/empresa),
+      // por eso se lee solo de la columna "gtin": una columna "gln" de la planilla se ignora.
+      gtin: (r.gtin || '').trim(),
+      tipo: normalizeTipo(r.tipo, r.principio_es),
       image: normalizeImageUrl(r.image_url),
       principio: { es: r.principio_es || '', en: r.principio_en || r.principio_es || '' },
       presentacion: { es: r.presentacion_es || '', en: r.presentacion_en || r.presentacion_es || '' },
