@@ -89,21 +89,30 @@ Se define en **un solo lugar del código** y **un lugar del panel**:
 
 ---
 
-## 4. Licenciantes (Google Sheets)
+## 4. Socios (Google Sheets)
 
-- La tabla "Socios Actuales" de `licencias.html` funciona igual que el catálogo: lee una
-  **planilla de Google publicada como CSV**, así el cliente agrega o cambia licenciantes sin
-  re-deploy.
-- Columnas (fila 1 de la planilla, en minúsculas): `empresa`, `web`, `logo_url`, `direccion`.
-  - `web`: URL completa (`https://…`).
-  - `logo_url`: URL de una imagen. Sirve el link "Compartir" de Google Drive (el archivo debe
-    estar compartido como "Cualquier persona con el enlace").
-  - Una celda vacía se muestra como "—".
+- La sección "Socios Actuales" de `licencias.html` muestra una **tarjeta por socio**,
+  leída de la pestaña **`socios`** de la misma planilla (publicada como CSV).
+- Columnas de `socios` (fila 1, en minúsculas):
+  - `partner_id`: identificador único en minúsculas (ej. `kedrion`). Es la clave
+    que une al socio con sus productos.
+  - `name`: nombre que se muestra en la tarjeta.
+  - `logo_url`: link de Drive (compartir) o una ruta `assets/...`.
+  - `website_url`: link `http(s)://`. Si está **vacío**, no se muestra el botón
+    "Visitar sitio web".
+  - `description_es` / `description_en`: texto opcional (si falta el EN, se usa el ES).
+  - `badge`: `new` (Nuevo), `coming_soon` (Próximamente) o vacío.
+  - `direccion`: dirección opcional (ej. `Hamburgo, Alemania`); se muestra bajo el
+    nombre y no se traduce. Si está vacía, no se muestra.
 - Plantilla inicial: `licenciantes_template.csv` (Archivo → Importar en Google Sheets).
-- Para conectarla: Archivo → Compartir → Publicar en la web → la pestaña → "Valores
-  separados por comas (.csv)" → copiar la URL en `LICENSORS_CSV_URL` dentro de
-  `licencias.html`. Mientras esté vacía (o si la planilla falla), la página usa la lista
-  embebida en el mismo archivo.
+- Para asociar productos: en la pestaña de productos completá la columna
+  `partner_id` con **el mismo** `partner_id` del socio. Los productos aparecen como
+  etiquetas en su tarjeta.
+- Cada fila nueva en `socios` crea una tarjeta nueva automáticamente (el orden de
+  las filas es el orden de las tarjetas).
+- **Paso manual (una sola vez):** en Google Sheets, Archivo → Compartir → Publicar
+  en la Web → elegir la pestaña `socios` → formato CSV → Publicar. Hasta entonces
+  el sitio muestra la lista de respaldo incluida en `licencias.html`.
 
 ---
 

@@ -79,6 +79,7 @@ export function rowsToCategories(records) {
     }
     byKey[key].items.push({
       title: r.title,
+      partner: (r.partner_id || '').trim().toLowerCase(),
       status: (r.status || '').trim() || undefined,
       pdf: (r.pdf_url || '').trim(),
       // GTIN (código de producto). Es un dato distinto del GLN (código de ubicación/empresa),
@@ -103,4 +104,30 @@ export async function fetchSheetData(csvUrl) {
   const cats = rowsToCategories(records);
   if (!cats.length) throw new Error('Sheet returned no rows');
   return cats;
+}
+
+// Partners ("socios" tab). Columns: partner_id, name, logo_url, website_url, description_es, description_en, badge, direccion.
+export async function fetchPartners(csvUrl) {
+  const res = await fetch(csvUrl, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Partners fetch failed: ' + res.status);
+  const records = parseCsv(await res.text());
+  const partners = [];
+  for (const r of records) {
+    const id = (r.partner_id || '').trim().toLowerCase();
+    const name = (r.name || '').trim();
+    if (!id || !name) continue;
+    const website = (r.website_url || '').trim();
+    const badge = (r.badge || '').trim().toLowerCase();
+    partners.push({
+      id,
+      name,
+      logo: normalizeImageUrl(r.logo_url),
+      website: /^https?:\/\//i.test(website) ? website : '',
+      description: { es: r.description_es || '', en: r.description_en || r.description_es || '' },
+      address: (r.direccion || '').trim(),
+      badge: (badge === 'new' || badge === 'coming_soon') ? badge : ''
+    });
+  }
+  if (!partners.length) throw new Error('Partners sheet returned no valid rows');
+  return partners;
 }

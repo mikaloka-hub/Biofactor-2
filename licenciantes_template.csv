@@ -1,5 +1,5 @@
-empresa,web,logo_url,direccion
-Karma Pharmatech GmbH,,,
-Troge Medical GmbH,,,"Hamburgo, Alemania"
-Kedrion Biopharma,,,
-Aldo-Unión,,,
+partner_id,name,logo_url,website_url,description_es,description_en,badge,direccion
+kedrion,Kedrion Biopharma,assets/Kedrion_Logo.png,https://www.kedrion.com,,,,
+karma,Karma Pharmatech GmbH,assets/Karma_Logo.png,,,,,
+troge,Troge Medical GmbH,assets/Troge_Logo.png,,,,,"Hamburgo, Alemania"
+aldo-union,Aldo-Unión,assets/Aldo-Union_Logo.png,,,,,
