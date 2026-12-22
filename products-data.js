@@ -104,3 +104,28 @@ export async function fetchSheetData(csvUrl) {
   if (!cats.length) throw new Error('Sheet returned no rows');
   return cats;
 }
+
+// Only http(s) links are clickable; a bare domain ("www.kedrion.com") gets https://.
+function normalizeWebsiteUrl(url) {
+  const u = (url || '').trim();
+  if (/^https?:\/\/\S+$/i.test(u)) return u;
+  return /^([\p{L}\p{N}-]+\.)+\p{L}{2,}([/?#]\S*)?$/u.test(u) ? 'https://' + u : '';
+}
+
+// Partners ("socios" tab). Columns used: name, logo_url, website_url (others are ignored).
+// Returns [] for a valid sheet with no partners; throws if the response is not that sheet.
+export async function fetchPartners(csvUrl) {
+  const res = await fetch(csvUrl, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Partners fetch failed: ' + res.status);
+  const text = await res.text();
+  // parseCsv only returns data rows, so the header is checked here (rejects e.g. a sign-in page).
+  const header = text.split(/[\r\n]/)[0].split(',').map((h) => h.replace(/"/g, '').trim());
+  if (!header.includes('name')) throw new Error('Partners response is not the expected CSV');
+  return parseCsv(text)
+    .filter((r) => r.name)
+    .map((r) => ({
+      name: r.name,
+      logo: normalizeImageUrl(r.logo_url),
+      website: normalizeWebsiteUrl(r.website_url)
+    }));
+}

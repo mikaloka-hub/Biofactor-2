@@ -89,21 +89,30 @@ Se define en **un solo lugar del código** y **un lugar del panel**:
 
 ---
 
-## 4. Licenciantes (Google Sheets)
+## 4. Socios (Google Sheets)
 
-- La tabla "Socios Actuales" de `licencias.html` funciona igual que el catálogo: lee una
-  **planilla de Google publicada como CSV**, así el cliente agrega o cambia licenciantes sin
-  re-deploy.
-- Columnas (fila 1 de la planilla, en minúsculas): `empresa`, `web`, `logo_url`, `direccion`.
-  - `web`: URL completa (`https://…`).
-  - `logo_url`: URL de una imagen. Sirve el link "Compartir" de Google Drive (el archivo debe
-    estar compartido como "Cualquier persona con el enlace").
-  - Una celda vacía se muestra como "—".
+- La sección "Socios Actuales" de `licencias.html` muestra **solo el logo** de cada
+  socio, leído de la pestaña **`socios`** de la misma planilla (publicada como CSV).
+- Columnas de `socios` (fila 1, en minúsculas; cualquier otra columna se ignora):
+  - `name`: nombre del socio. **Obligatorio** (las filas sin nombre no se muestran). Se
+    muestra en lugar del logo si no hay logo.
+  - `logo_url`: link de Drive (compartido como **"Cualquier persona con el enlace"**) o
+    una ruta `assets/...`.
+  - `website_url`: link al sitio del socio (ej. `www.kedrion.com`). Si está vacío, el
+    logo no se puede clickear.
+- **Agregar** una fila agrega un logo; **borrar** la fila lo quita. El orden de las filas
+  es el orden en pantalla. Si no queda ninguna fila (solo los encabezados), se oculta
+  todo el bloque "Socios Actuales".
+- Los cambios publicados pueden tardar **alrededor de 5 minutos** en verse en el sitio.
+- Al hacer clic en un logo aparece un aviso (ES/EN) que explica que los contenidos del
+  sitio del socio son independientes de Biofactor, con las opciones "Volver" y
+  "Continuar al sitio" (abre en una pestaña nueva).
+- Si la planilla no se puede leer, el sitio muestra la lista de respaldo incluida en
+  `licencias.html` (`FALLBACK_PARTNERS`).
 - Plantilla inicial: `licenciantes_template.csv` (Archivo → Importar en Google Sheets).
-- Para conectarla: Archivo → Compartir → Publicar en la web → la pestaña → "Valores
-  separados por comas (.csv)" → copiar la URL en `LICENSORS_CSV_URL` dentro de
-  `licencias.html`. Mientras esté vacía (o si la planilla falla), la página usa la lista
-  embebida en el mismo archivo.
+- **Paso manual (una sola vez):** en Google Sheets, Archivo → Compartir → Publicar
+  en la Web → elegir la pestaña `socios` → formato CSV → Publicar. Hasta entonces
+  el sitio muestra la lista de respaldo.
 
 ---
 
