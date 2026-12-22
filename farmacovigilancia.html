@@ -32,6 +32,26 @@
     @media (max-width: 520px) { [data-split-grid] { grid-template-columns: 1fr !important; } }
     .bf-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
   </style>
+  <!-- Mobile v2 (rediseño mobile, dic 2026): todo vive bajo max-width 860px; el escritorio no cambia.
+       Paleta tomada del logo: azul #477ABC / azul profundo #1B3A66 / rojo #EF3445 (solo acentos), tinta #14202E, gris #5B6B7C. -->
+  <style id="mobile-v2">
+    .m-only { display: none; }
+    @media (max-width: 860px) {
+      .m-only { display: block; }
+      /* Sin etiquetas en mayúsculas espaciadas sobre cada título */
+      [data-eyebrow] { display: none !important; }
+      /* Títulos con peso: el 300 se pierde en pantallas chicas */
+      h1, h2 { font-weight: 600 !important; letter-spacing: -0.02em !important; }
+      /* Ritmo vertical de teléfono, no de escritorio */
+      section[style*="padding: 128px 0"] { padding: 56px 0 !important; }
+      section[style*="padding: 128px 32px"] { padding: 56px 24px !important; }
+      section[style*="padding: 96px 0"] { padding: 48px 0 !important; }
+      section[style*="padding: 96px 32px"] { padding: 48px 24px !important; }
+      [data-media-card] { height: 220px !important; border-radius: 4px !important; }
+      /* Enlaces de texto de 13px pasan a botones de 48px */
+      [data-arrowlink] { display: flex !important; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 48px; margin-top: 8px !important; padding: 12px 20px; border: 1px solid currentColor; border-radius: 4px; font-size: 15px !important; font-weight: 600 !important; }
+    }
+  </style>
 </helmet>
 
 <div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #FAFBFD; color: #3E4D5E; min-width: 320px;" data-screen-label="Farmacovigilancia">
@@ -97,7 +117,7 @@
   <section style="padding: 96px 0; background: #F1F5F9;">
     <div data-split-grid style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 80px; align-items: center;">
       <div data-reveal style="max-width: 560px;">
-        <span data-en="WHO Guidelines" style="display: block; color: #2563EB; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Normativas OMS</span>
+        <span data-eyebrow="true" data-en="WHO Guidelines" style="display: block; color: #2563EB; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Normativas OMS</span>
         <h2 data-en-html="Comprehensive<br>Patient Care" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.03em; color: #0B131F; margin: 0 0 32px 0;">Cuidado integral<br>del Paciente</h2>
         <p data-en="Knowledge about the toxicity arising from the use of medicines draws particular attention from patients, prescribers, dispensers and regulatory authorities." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0 0 24px 0;">El conocimiento sobre la toxicidad derivada del uso de los medicamentos genera especial atención entre los pacientes, los prescriptores, los dispensadores y las autoridades regulatorias.</p>
         <p data-en="According to the WHO definition, Pharmacovigilance is the science and activities relating to the detection, assessment, understanding and prevention of adverse effects of medicines or any other medicine-related problem." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0;">Según la definición de la OMS, la Farmacovigilancia es la ciencia y las actividades relacionadas con la detección, evaluación, comprensión y prevención de los efectos adversos de los medicamentos o cualquier otro problema relacionado con ellos.</p>
@@ -117,7 +137,7 @@
 
   <section style="padding: 96px 32px 128px 32px; background: #F1F5F9;">
     <div data-reveal style="max-width: 680px; margin: 0 auto; background: #FAFBFD; border-radius: 16px; box-shadow: 0 1px 3px rgba(11,19,31,0.06); border: 1px solid rgba(11,19,31,0.05); padding: 64px 48px; text-align: center;">
-      <span data-en="Official Form" style="display: block; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Formulario Oficial</span>
+      <span data-eyebrow="true" data-en="Official Form" style="display: block; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 24px;">Formulario Oficial</span>
       <h2 data-en="Report an Adverse Event" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.03em; color: #0B131F; margin: 0 0 20px 0;">Reportar Evento Adverso</h2>
       <p data-en="The adverse-event report form is on our Contact page. Click the button below to open it directly and reach our Pharmacovigilance Department." style="font-size: 16px; line-height: 1.7; color: #3E4D5E; max-width: 520px; margin: 0 auto 36px auto;">El formulario de reporte de eventos adversos se encuentra en nuestra página de Contacto. Hacé clic en el botón para abrirlo directamente y comunicarte con nuestro Departamento de Farmacovigilancia.</p>
       <a href="contacto.html?reportar=ea" style="display: inline-flex; align-items: center; gap: 10px; background: #E11D48; color: #ffffff; font-size: 15px; font-weight: 500; padding: 16px 32px; border-radius: 100px; text-decoration: none; box-shadow: 0 8px 24px rgba(225,29,72,0.3); transition: background 0.3s;" style-hover="background: #BE123C;">
