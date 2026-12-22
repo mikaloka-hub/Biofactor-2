@@ -30,18 +30,24 @@
       #logo-horizontal { display: none !important; } #logo-stacked { display: block !important; }
     }
     @media (max-width: 520px) { [data-split-grid] { grid-template-columns: 1fr !important; } }
-    /* Tabla de licenciantes: 4 columnas en escritorio, tarjetas apiladas en mobile */
-    [data-lic-row] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: center; padding: 22px 32px; }
-    @media (max-width: 760px) {
-      [data-lic-head] { display: none !important; }
-      [data-lic-row] { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px; }
-      [data-lic-row] [role="cell"] { display: flex; flex-direction: column; gap: 4px; }
-      [data-lic-label] { display: block !important; }
-    }
+    @media (max-width: 640px) { [data-partner-grid] { gap: 16px !important; } [data-partner-tile] { flex-basis: calc(50% - 8px) !important; height: 112px !important; padding: 16px !important; } }
   </style>
 </helmet>
 
 <div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #FAFBFD; color: #3E4D5E; min-width: 320px;" data-screen-label="Licencias">
+
+  <sc-if value="{{ popupOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ overlayClick }}" style="position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(250,251,253,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px;">
+      <div id="partner-dialog" role="dialog" aria-modal="true" aria-labelledby="partner-dialog-title" tabIndex="-1" style="background: #ffffff; padding: clamp(28px, 8vw, 48px); border-radius: 16px; max-width: 520px; width: 100%; max-height: 100%; overflow-y: auto; box-sizing: border-box; box-shadow: 0 0 48px rgba(11,19,31,0.12); border: 1px solid rgba(11,19,31,0.05); text-align: center; outline: none;">
+        <h3 id="partner-dialog-title" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: #0B131F; margin: 0 0 16px 0; overflow-wrap: anywhere;">{{ popupTitle }}</h3>
+        <p style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0 0 32px 0;">{{ popupBody }}</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <button type="button" onClick="{{ closePopup }}" style="flex: 1; min-width: 180px; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; font-family: inherit; background: transparent; border: 1px solid rgba(11,19,31,0.12); color: #3E4D5E; cursor: pointer; transition: background 0.3s;" style-hover="background: #F1F5F9 !important; color: #0B131F !important;" style-focus-visible="outline: 2px solid #2563EB; outline-offset: 3px;">{{ backLabel }}</button>
+          <a href="{{ popupUrl }}" target="_blank" rel="noopener noreferrer" onClick="{{ continueToSite }}" style="flex: 1; min-width: 180px; box-sizing: border-box; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; border: 1px solid transparent; background: #2563EB; color: #ffffff; text-decoration: none; box-shadow: 0 1px 2px rgba(11,19,31,0.08); transition: background 0.3s;" style-hover="background: #1D4ED8 !important; color: #ffffff !important;" style-focus-visible="outline: 2px solid #2563EB; outline-offset: 3px;">{{ continueLabel }}</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
 
   <header style="position: sticky; top: 0; z-index: 50; width: 100%; background: #FFFFFF; border-bottom: 1px solid rgba(11,19,31,0.06);">
     <div id="header-inner" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 0 32px; height: 96px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 44px;">
@@ -123,47 +129,35 @@
         <p data-en="We hold high-level international licenses focused on the treatment of complex pathologies. These allow us to add cutting-edge therapeutic proposals for physicians and improve the options available to patients in the region." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0;">Poseemos licencias internacionales de alto nivel, orientadas al tratamiento de patologías complejas. Estas nos permiten sumar propuestas terapéuticas de vanguardia para los médicos y mejorar las opciones disponibles para los pacientes en la región.</p>
       </div>
 
+      <sc-if value="{{ hasPartners }}" hint-placeholder-val="{{ true }}">
       <div data-reveal style="margin-top: 80px;">
         <span data-en="Current Partners" style="display: block; text-align: center; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 40px;">Socios Actuales</span>
-        <div role="table" aria-label="Licenciantes" style="max-width: 1080px; margin: 0 auto; background: #FFFFFF; border: 1px solid rgba(11,19,31,0.06); border-radius: 16px; box-shadow: 0 1px 3px rgba(11,19,31,0.04); overflow: hidden;">
-          <div role="row" data-lic-head data-lic-row style="background: #F1F5F9; border-bottom: 1px solid rgba(11,19,31,0.06);">
-            <span role="columnheader" data-en="Company" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6;">Empresa</span>
-            <span role="columnheader" data-en="Website" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6;">Web</span>
-            <span role="columnheader" data-en="Logo" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6;">Logo</span>
-            <span role="columnheader" data-en="Address" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6;">Dirección</span>
-          </div>
-          <sc-for list="{{ licensors }}" as="l" hint-placeholder-count="4">
-            <div role="row" data-lic-row style="border-top: {{ l.border }};">
-              <div role="cell" style="min-width: 0;">
-                <span data-lic-label data-en="Company" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6; display: none;">Empresa</span>
-                <span style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 17px; letter-spacing: -0.01em; color: #0B131F; overflow-wrap: anywhere;">{{ l.empresa }}</span>
-              </div>
-              <div role="cell" style="min-width: 0;">
-                <span data-lic-label data-en="Website" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6; display: none;">Web</span>
-                <sc-if value="{{ l.web }}" hint-placeholder-val="{{ false }}">
-                  <a href="{{ l.web }}" target="_blank" rel="noopener" style="font-size: 14px; color: #2563EB; text-decoration: none; overflow-wrap: anywhere;" style-hover="color: #1D4ED8;">{{ l.webLabel }}</a>
+        <div data-partner-grid style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; max-width: 1080px; margin: 0 auto;">
+          <sc-for list="{{ partnerCards }}" as="p" hint-placeholder-count="4">
+            <sc-if value="{{ p.website }}" hint-placeholder-val="{{ false }}">
+              <button type="button" data-partner-tile onClick="{{ p.open }}" aria-label="{{ p.label }}" aria-haspopup="dialog" style="flex: 0 0 240px; min-width: 0; height: 140px; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid rgba(11,19,31,0.06); border-radius: 16px; box-shadow: 0 1px 3px rgba(11,19,31,0.04); font-family: inherit; cursor: pointer; transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;" style-hover="border-color: rgba(37,99,235,0.35) !important; box-shadow: 0 8px 24px rgba(11,19,31,0.1) !important; transform: translateY(-2px);" style-focus-visible="outline: 2px solid #2563EB; outline-offset: 3px;">
+                <sc-if value="{{ p.logo }}" hint-placeholder-val="{{ false }}">
+                  <img src="{{ p.logo }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain;">
                 </sc-if>
-                <sc-if value="{{ l.noWeb }}" hint-placeholder-val="{{ false }}">
-                  <span style="font-size: 14px; color: #8A97A6;">—</span>
+                <sc-if value="{{ p.noLogo }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.35; color: #0B131F; text-align: center; overflow-wrap: anywhere;">{{ p.name }}</span>
                 </sc-if>
-              </div>
-              <div role="cell" style="min-width: 0;">
-                <span data-lic-label data-en="Logo" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6; display: none;">Logo</span>
-                <sc-if value="{{ l.logo }}" hint-placeholder-val="{{ false }}">
-                  <img src="{{ l.logo }}" alt="{{ l.empresa }}" loading="lazy" style="display: block; max-height: 44px; max-width: 150px; width: auto; object-fit: contain;">
+              </button>
+            </sc-if>
+            <sc-if value="{{ p.noWebsite }}" hint-placeholder-val="{{ false }}">
+              <div data-partner-tile style="flex: 0 0 240px; min-width: 0; height: 140px; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid rgba(11,19,31,0.06); border-radius: 16px; box-shadow: 0 1px 3px rgba(11,19,31,0.04);">
+                <sc-if value="{{ p.logo }}" hint-placeholder-val="{{ false }}">
+                  <img src="{{ p.logo }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain;">
                 </sc-if>
-                <sc-if value="{{ l.noLogo }}" hint-placeholder-val="{{ false }}">
-                  <span style="font-size: 14px; color: #8A97A6;">—</span>
+                <sc-if value="{{ p.noLogo }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.35; color: #0B131F; text-align: center; overflow-wrap: anywhere;">{{ p.name }}</span>
                 </sc-if>
               </div>
-              <div role="cell" style="min-width: 0;">
-                <span data-lic-label data-en="Address" style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: #8A97A6; display: none;">Dirección</span>
-                <span style="font-size: 14px; line-height: 1.6; color: {{ l.dirColor }}; overflow-wrap: anywhere;">{{ l.direccionLabel }}</span>
-              </div>
-            </div>
+            </sc-if>
           </sc-for>
         </div>
       </div>
+      </sc-if>
     </div>
   </section>
 
@@ -228,45 +222,55 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: 'es', remoteLicensors: null };
+    this.state = { lang: 'es', partners: this.constructor.FALLBACK_PARTNERS, popup: null };
     this._cleanup = [];
   }
 
-  // ---- Licenciantes editables por el cliente ------------------------------------------
-  // Igual que el catálogo de productos: la tabla lee una Google Sheet publicada como CSV con
-  // las columnas empresa, web, logo_url, direccion (ver OPERATIONS.md y
-  // licenciantes_template.csv). Pegar acá la URL "Publicar en la web → CSV". Vacía, o si la
-  // planilla falla, se usa la lista embebida en getFallbackLicensors().
-  static LICENSORS_CSV_URL = '';
+  // ---- Sheet-driven partners ------------------------------------------------------------
+  // "socios" tab (published as CSV, see OPERATIONS.md). If the CSV cannot be read the
+  // built-in list below stays on screen; a readable sheet with no rows hides the block.
+  static PARTNERS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS9iRYprHeR1E0sWld4J9nqKe67FKkNQO2uNrhe_K7x1DZgALFpkOY4P0Fz3cuNInOtGfFlnplEOg2e/pub?gid=410465592&single=true&output=csv';
+  static FALLBACK_PARTNERS = [
+    { name: 'Kedrion Biopharma', logo: 'assets/Kedrion_Logo.png', website: 'https://www.kedrion.com' },
+    { name: 'Karma Pharmatech GmbH', logo: 'assets/Karma_Logo.png', website: '' },
+    { name: 'Troge Medical GmbH', logo: 'assets/Troge_Logo.png', website: '' },
+    { name: 'Aldo-Unión', logo: 'assets/Aldo-Union_Logo.png', website: '' }
+  ];
 
-  getFallbackLicensors() {
-    return [
-      { empresa: 'Karma Pharmatech GmbH', web: '', logo: 'assets/Karma_Logo.png', direccion: '' },
-      { empresa: 'Troge Medical GmbH', web: '', logo: 'assets/Troge_Logo.png', direccion: 'Hamburgo, Alemania' },
-      { empresa: 'Kedrion Biopharma', web: '', logo: 'assets/Kedrion_Logo.png', direccion: '' },
-      { empresa: 'Aldo-Unión', web: '', logo: 'assets/Aldo-Union_Logo.png', direccion: '' }
-    ];
-  }
-
-  async loadLicensors() {
-    const url = this.constructor.LICENSORS_CSV_URL;
-    if (!url) return;
+  async loadPartnersData() {
     try {
       const mod = await import('./products-data.js');
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error('Sheet fetch failed: ' + res.status);
-      const rows = mod.parseCsv(await res.text())
-        .filter((r) => (r.empresa || '').trim())
-        .map((r) => ({
-          empresa: r.empresa.trim(),
-          web: (r.web || '').trim(),
-          logo: mod.normalizeImageUrl(r.logo_url),
-          direccion: (r.direccion || '').trim()
-        }));
-      if (rows.length) this.setState({ remoteLicensors: rows });
+      this.setState({ partners: await mod.fetchPartners(this.constructor.PARTNERS_CSV_URL) });
     } catch (e) {
-      console.warn('No se pudo cargar la planilla de licenciantes, usando datos de respaldo.', e);
+      console.warn('No se pudieron cargar los socios desde Google Sheets, usando lista de respaldo.', e);
     }
+  }
+
+  // ---- External-site popup --------------------------------------------------------------
+  openPopup(partner, tile) {
+    this._returnFocus = tile;
+    this._focusDialog = true;
+    this.setState({ popup: partner });
+  }
+
+  closePopup() {
+    this.setState({ popup: null });
+    if (this._returnFocus) this._returnFocus.focus();
+  }
+
+  setupPopupKeys() {
+    const onKey = (e) => {
+      if (!this.state.popup) return;
+      if (e.key === 'Escape') { e.preventDefault(); this.closePopup(); return; }
+      const dialog = document.getElementById('partner-dialog');
+      if (e.key !== 'Tab' || !dialog) return;
+      const items = Array.from(dialog.querySelectorAll('button, a[href]'));
+      const i = items.indexOf(document.activeElement);
+      const edge = e.shiftKey ? i <= 0 : (i === -1 || i === items.length - 1);
+      if (edge) { e.preventDefault(); items[e.shiftKey ? items.length - 1 : 0].focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    this._cleanup.push(() => document.removeEventListener('keydown', onKey));
   }
 
   componentDidMount() {
@@ -275,10 +279,15 @@ class Component extends DCLogic {
     this.applyLang(stored);
     if (stored !== this.state.lang) this.setState({ lang: stored });
     this.setupReveal();
-    this.loadLicensors();
+    this.setupPopupKeys();
+    this.loadPartnersData();
   }
 
-  componentDidUpdate() { this.applyLang(this.state.lang); }
+  componentDidUpdate() {
+    this.applyLang(this.state.lang);
+    const first = this._focusDialog && document.querySelector('#partner-dialog button');
+    if (first) { this._focusDialog = false; first.focus(); }
+  }
   componentWillUnmount() { this._cleanup.forEach((fn) => fn()); }
 
   applyLang(lang) {
@@ -327,27 +336,34 @@ class Component extends DCLogic {
     const idle = { bg: 'transparent', color: '#8A97A6', shadow: 'none' };
     const es = lang === 'es' ? active : idle;
     const en = lang === 'en' ? active : idle;
-    // Solo se aceptan links http(s) en la columna "web" (un "javascript:" u otro esquema se descarta).
-    const safeWeb = (w) => {
-      if (!w) return '';
-      const v = /^https?:\/\//i.test(w) ? w : 'https://' + w.replace(/^\/+/, '');
-      try { const u = new URL(v); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : ''; } catch (e) { return ''; }
-    };
-    const licensors = (this.state.remoteLicensors || this.getFallbackLicensors()).map((l, i) => {
-      const web = safeWeb(l.web);
-      let webLabel = '';
-      try { webLabel = web ? new URL(web).hostname.replace(/^www\./, '') : ''; } catch (e) {}
-      return {
-        empresa: l.empresa,
-        web, webLabel, noWeb: !web,
-        logo: l.logo || '', noLogo: !l.logo,
-        direccionLabel: l.direccion || '—',
-        dirColor: l.direccion ? '#3E4D5E' : '#8A97A6',
-        border: i === 0 ? 'none' : '1px solid rgba(11,19,31,0.06)'
-      };
-    });
+    const isEn = lang === 'en';
+    const siteTitle = (name) => isEn ? name + ' website' : 'Sitio web de ' + name;
+    const partnerCards = (this.state.partners || []).map((p) => ({
+      name: p.name,
+      logo: p.logo,
+      noLogo: !p.logo,
+      website: p.website,
+      noWebsite: !p.website,
+      label: siteTitle(p.name),
+      open: (e) => this.openPopup(p, e.currentTarget)
+    }));
+    const popup = this.state.popup;
+    const name = popup ? popup.name : '';
     return {
-      licensors,
+      partnerCards,
+      hasPartners: partnerCards.length > 0,
+      popupOpen: !!popup,
+      popupUrl: popup ? popup.website : '',
+      popupTitle: siteTitle(name),
+      popupBody: isEn
+        ? 'The information you will find next is created and managed by ' + name + '. Its content is independent of Biofactor, so we do not assume responsibility for it.'
+        : 'La información que encontrará a continuación es elaborada y gestionada por ' + name + '. Sus contenidos son independientes de Biofactor, por lo que no asumimos responsabilidad sobre ellos.',
+      backLabel: isEn ? 'Go back' : 'Volver',
+      continueLabel: isEn ? 'Continue to site' : 'Continuar al sitio',
+      closePopup: () => this.closePopup(),
+      overlayClick: (e) => { if (e.target === e.currentTarget) this.closePopup(); },
+      // diferido: el enlace abre la pestaña antes de que se quite el popup
+      continueToSite: () => setTimeout(() => this.closePopup(), 0),
       setEs: () => this.setLang('es'),
       setEn: () => this.setLang('en'),
       menuOpen: !!this.state.menuOpen,
