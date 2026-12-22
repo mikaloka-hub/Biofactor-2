@@ -91,28 +91,28 @@ Se define en **un solo lugar del código** y **un lugar del panel**:
 
 ## 4. Socios (Google Sheets)
 
-- La sección "Socios Actuales" de `licencias.html` muestra una **tarjeta por socio**,
-  leída de la pestaña **`socios`** de la misma planilla (publicada como CSV).
-- Columnas de `socios` (fila 1, en minúsculas):
-  - `partner_id`: identificador único en minúsculas (ej. `kedrion`). Es la clave
-    que une al socio con sus productos.
-  - `name`: nombre que se muestra en la tarjeta.
-  - `logo_url`: link de Drive (compartir) o una ruta `assets/...`.
-  - `website_url`: link `http(s)://`. Si está **vacío**, no se muestra el botón
-    "Visitar sitio web".
-  - `description_es` / `description_en`: texto opcional (si falta el EN, se usa el ES).
-  - `badge`: `new` (Nuevo), `coming_soon` (Próximamente) o vacío.
-  - `direccion`: dirección opcional (ej. `Hamburgo, Alemania`); se muestra bajo el
-    nombre y no se traduce. Si está vacía, no se muestra.
+- La sección "Socios Actuales" de `licencias.html` muestra **solo el logo** de cada
+  socio, leído de la pestaña **`socios`** de la misma planilla (publicada como CSV).
+- Columnas de `socios` (fila 1, en minúsculas; cualquier otra columna se ignora):
+  - `name`: nombre del socio. **Obligatorio** (las filas sin nombre no se muestran). Se
+    muestra en lugar del logo si no hay logo.
+  - `logo_url`: link de Drive (compartido como **"Cualquier persona con el enlace"**) o
+    una ruta `assets/...`.
+  - `website_url`: link al sitio del socio (ej. `www.kedrion.com`). Si está vacío, el
+    logo no se puede clickear.
+- **Agregar** una fila agrega un logo; **borrar** la fila lo quita. El orden de las filas
+  es el orden en pantalla. Si no queda ninguna fila (solo los encabezados), se oculta
+  todo el bloque "Socios Actuales".
+- Los cambios publicados pueden tardar **alrededor de 5 minutos** en verse en el sitio.
+- Al hacer clic en un logo aparece un aviso (ES/EN) que explica que los contenidos del
+  sitio del socio son independientes de Biofactor, con las opciones "Volver" y
+  "Continuar al sitio" (abre en una pestaña nueva).
+- Si la planilla no se puede leer, el sitio muestra la lista de respaldo incluida en
+  `licencias.html` (`FALLBACK_PARTNERS`).
 - Plantilla inicial: `licenciantes_template.csv` (Archivo → Importar en Google Sheets).
-- Para asociar productos: en la pestaña de productos completá la columna
-  `partner_id` con **el mismo** `partner_id` del socio. Los productos aparecen como
-  etiquetas en su tarjeta.
-- Cada fila nueva en `socios` crea una tarjeta nueva automáticamente (el orden de
-  las filas es el orden de las tarjetas).
 - **Paso manual (una sola vez):** en Google Sheets, Archivo → Compartir → Publicar
   en la Web → elegir la pestaña `socios` → formato CSV → Publicar. Hasta entonces
-  el sitio muestra la lista de respaldo incluida en `licencias.html`.
+  el sitio muestra la lista de respaldo.
 
 ---
 

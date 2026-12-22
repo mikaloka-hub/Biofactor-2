@@ -30,11 +30,24 @@
       #logo-horizontal { display: none !important; } #logo-stacked { display: block !important; }
     }
     @media (max-width: 520px) { [data-split-grid] { grid-template-columns: 1fr !important; } }
-    @media (max-width: 640px) { [data-partner-grid] { grid-template-columns: 1fr !important; } }
+    @media (max-width: 640px) { [data-partner-grid] { gap: 16px !important; } [data-partner-tile] { flex-basis: calc(50% - 8px) !important; height: 112px !important; padding: 16px !important; } }
   </style>
 </helmet>
 
 <div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #FAFBFD; color: #3E4D5E; min-width: 320px;" data-screen-label="Licencias">
+
+  <sc-if value="{{ popupOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ overlayClick }}" style="position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(250,251,253,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px;">
+      <div id="partner-dialog" role="dialog" aria-modal="true" aria-labelledby="partner-dialog-title" tabIndex="-1" style="background: #ffffff; padding: clamp(28px, 8vw, 48px); border-radius: 16px; max-width: 520px; width: 100%; max-height: 100%; overflow-y: auto; box-sizing: border-box; box-shadow: 0 0 48px rgba(11,19,31,0.12); border: 1px solid rgba(11,19,31,0.05); text-align: center; outline: none;">
+        <h3 id="partner-dialog-title" style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: #0B131F; margin: 0 0 16px 0; overflow-wrap: anywhere;">{{ popupTitle }}</h3>
+        <p style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0 0 32px 0;">{{ popupBody }}</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <button type="button" onClick="{{ closePopup }}" style="flex: 1; min-width: 180px; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; font-family: inherit; background: transparent; border: 1px solid rgba(11,19,31,0.12); color: #3E4D5E; cursor: pointer; transition: background 0.3s;" style-hover="background: #F1F5F9 !important; color: #0B131F !important;" style-focus-visible="outline: 2px solid #2563EB; outline-offset: 3px;">{{ backLabel }}</button>
+          <a href="{{ popupUrl }}" target="_blank" rel="noopener noreferrer" onClick="{{ continueToSite }}" style="flex: 1; min-width: 180px; box-sizing: border-box; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; border: 1px solid transparent; background: #2563EB; color: #ffffff; text-decoration: none; box-shadow: 0 1px 2px rgba(11,19,31,0.08); transition: background 0.3s;" style-hover="background: #1D4ED8 !important; color: #ffffff !important;" style-focus-visible="outline: 2px solid #2563EB; outline-offset: 3px;">{{ continueLabel }}</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
 
   <header style="position: sticky; top: 0; z-index: 50; width: 100%; background: #FFFFFF; border-bottom: 1px solid rgba(11,19,31,0.06);">
     <div id="header-inner" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 0 32px; height: 96px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 44px;">
@@ -116,45 +129,35 @@
         <p data-en="We hold high-level international licenses focused on the treatment of complex pathologies. These allow us to add cutting-edge therapeutic proposals for physicians and improve the options available to patients in the region." style="font-size: 15px; line-height: 1.7; color: #3E4D5E; margin: 0;">Poseemos licencias internacionales de alto nivel, orientadas al tratamiento de patologías complejas. Estas nos permiten sumar propuestas terapéuticas de vanguardia para los médicos y mejorar las opciones disponibles para los pacientes en la región.</p>
       </div>
 
+      <sc-if value="{{ hasPartners }}" hint-placeholder-val="{{ true }}">
       <div data-reveal style="margin-top: 80px;">
         <span data-en="Current Partners" style="display: block; text-align: center; color: #8A97A6; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 40px;">Socios Actuales</span>
-        <div data-partner-grid style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1080px; margin: 0 auto;">
+        <div data-partner-grid style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; max-width: 1080px; margin: 0 auto;">
           <sc-for list="{{ partnerCards }}" as="p" hint-placeholder-count="4">
-            <div style="position: relative; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid rgba(11,19,31,0.06); border-radius: 16px; padding: 28px; box-shadow: 0 1px 3px rgba(11,19,31,0.04);">
-              <sc-if value="{{ p.badgeLabel }}" hint-placeholder-val="{{ false }}">
-                <span style="position: absolute; top: 16px; right: 16px; background: {{ p.badgeBg }}; color: {{ p.badgeColor }}; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">{{ p.badgeLabel }}</span>
-              </sc-if>
-              <div style="height: 64px; display: flex; align-items: center; justify-content: flex-start;">
+            <sc-if value="{{ p.website }}" hint-placeholder-val="{{ false }}">
+              <button type="button" data-partner-tile onClick="{{ p.open }}" aria-label="{{ p.label }}" aria-haspopup="dialog" style="flex: 0 0 240px; min-width: 0; height: 140px; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid rgba(11,19,31,0.06); border-radius: 16px; box-shadow: 0 1px 3px rgba(11,19,31,0.04); font-family: inherit; cursor: pointer; transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;" style-hover="border-color: rgba(37,99,235,0.35) !important; box-shadow: 0 8px 24px rgba(11,19,31,0.1) !important; transform: translateY(-2px);" style-focus-visible="outline: 2px solid #2563EB; outline-offset: 3px;">
                 <sc-if value="{{ p.logo }}" hint-placeholder-val="{{ false }}">
-                  <img src="{{ p.logo }}" alt="{{ p.name }}" style="max-height: 64px; max-width: 100%; width: auto; object-fit: contain; object-position: left center;">
+                  <img src="{{ p.logo }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain;">
+                </sc-if>
+                <sc-if value="{{ p.noLogo }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.35; color: #0B131F; text-align: center; overflow-wrap: anywhere;">{{ p.name }}</span>
+                </sc-if>
+              </button>
+            </sc-if>
+            <sc-if value="{{ p.noWebsite }}" hint-placeholder-val="{{ false }}">
+              <div data-partner-tile style="flex: 0 0 240px; min-width: 0; height: 140px; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid rgba(11,19,31,0.06); border-radius: 16px; box-shadow: 0 1px 3px rgba(11,19,31,0.04);">
+                <sc-if value="{{ p.logo }}" hint-placeholder-val="{{ false }}">
+                  <img src="{{ p.logo }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain;">
+                </sc-if>
+                <sc-if value="{{ p.noLogo }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.35; color: #0B131F; text-align: center; overflow-wrap: anywhere;">{{ p.name }}</span>
                 </sc-if>
               </div>
-              <h3 style="font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 18px; letter-spacing: -0.01em; color: #0B131F; margin: 0;">{{ p.name }}</h3>
-              <sc-if value="{{ p.address }}" hint-placeholder-val="{{ false }}">
-                <p style="font-size: 13px; line-height: 1.5; color: #8A97A6; margin: -8px 0 0 0;">{{ p.address }}</p>
-              </sc-if>
-              <sc-if value="{{ p.description }}" hint-placeholder-val="{{ false }}">
-                <p style="font-size: 14px; line-height: 1.6; color: #3E4D5E; margin: 0;">{{ p.description }}</p>
-              </sc-if>
-              <sc-if value="{{ p.hasProducts }}" hint-placeholder-val="{{ false }}">
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                  <span style="color: #8A97A6; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px;">{{ productsLabel }}</span>
-                  <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                    <sc-for list="{{ p.products }}" as="prod" hint-placeholder-count="3">
-                      <span style="color: #3E4D5E; font-size: 12px; font-weight: 500; background: #F1F5F9; padding: 4px 10px; border-radius: 100px; border: 1px solid rgba(11,19,31,0.06);">{{ prod.name }}</span>
-                    </sc-for>
-                  </div>
-                </div>
-              </sc-if>
-              <sc-if value="{{ p.website }}" hint-placeholder-val="{{ false }}">
-                <div style="margin-top: auto; padding-top: 10px;">
-                  <a href="{{ p.website }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #2563EB; text-decoration: none;" style-hover="color: #1D4ED8;">{{ websiteLabel }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
-                </div>
-              </sc-if>
-            </div>
+            </sc-if>
           </sc-for>
         </div>
       </div>
+      </sc-if>
     </div>
   </section>
 
@@ -219,32 +222,55 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: 'es', partners: this.constructor.FALLBACK_PARTNERS, products: [] };
+    this.state = { lang: 'es', partners: this.constructor.FALLBACK_PARTNERS, popup: null };
     this._cleanup = [];
   }
 
   // ---- Sheet-driven partners ------------------------------------------------------------
-  // Products tab (has a partner_id column) and "socios" tab (published as CSV, see OPERATIONS.md).
-  // If the partners CSV fails or is empty the built-in list below stays on screen.
-  static PRODUCTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS9iRYprHeR1E0sWld4J9nqKe67FKkNQO2uNrhe_K7x1DZgALFpkOY4P0Fz3cuNInOtGfFlnplEOg2e/pub?gid=2087478406&single=true&output=csv';
+  // "socios" tab (published as CSV, see OPERATIONS.md). If the CSV cannot be read the
+  // built-in list below stays on screen; a readable sheet with no rows hides the block.
   static PARTNERS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS9iRYprHeR1E0sWld4J9nqKe67FKkNQO2uNrhe_K7x1DZgALFpkOY4P0Fz3cuNInOtGfFlnplEOg2e/pub?gid=410465592&single=true&output=csv';
   static FALLBACK_PARTNERS = [
-    { id: 'kedrion', name: 'Kedrion Biopharma', logo: 'assets/Kedrion_Logo.png', website: 'https://www.kedrion.com', description: { es: '', en: '' }, badge: '', address: '' },
-    { id: 'karma', name: 'Karma Pharmatech GmbH', logo: 'assets/Karma_Logo.png', website: '', description: { es: '', en: '' }, badge: '', address: '' },
-    { id: 'troge', name: 'Troge Medical GmbH', logo: 'assets/Troge_Logo.png', website: '', description: { es: '', en: '' }, badge: '', address: 'Hamburgo, Alemania' },
-    { id: 'aldo-union', name: 'Aldo-Unión', logo: 'assets/Aldo-Union_Logo.png', website: '', description: { es: '', en: '' }, badge: '', address: '' }
+    { name: 'Kedrion Biopharma', logo: 'assets/Kedrion_Logo.png', website: 'https://www.kedrion.com' },
+    { name: 'Karma Pharmatech GmbH', logo: 'assets/Karma_Logo.png', website: '' },
+    { name: 'Troge Medical GmbH', logo: 'assets/Troge_Logo.png', website: '' },
+    { name: 'Aldo-Unión', logo: 'assets/Aldo-Union_Logo.png', website: '' }
   ];
 
   async loadPartnersData() {
-    let mod;
-    try { mod = await import('./products-data.js'); } catch (e) { console.warn('No se pudo cargar products-data.js', e); return; }
-    const C = this.constructor;
-    mod.fetchPartners(C.PARTNERS_CSV_URL)
-      .then((partners) => this.setState({ partners }))
-      .catch((e) => console.warn('No se pudieron cargar los socios desde Google Sheets, usando lista de respaldo.', e));
-    mod.fetchSheetData(C.PRODUCTS_CSV_URL)
-      .then((cats) => this.setState({ products: cats.reduce((acc, c) => acc.concat(c.items), []) }))
-      .catch((e) => console.warn('No se pudieron cargar los productos por socio.', e));
+    try {
+      const mod = await import('./products-data.js');
+      this.setState({ partners: await mod.fetchPartners(this.constructor.PARTNERS_CSV_URL) });
+    } catch (e) {
+      console.warn('No se pudieron cargar los socios desde Google Sheets, usando lista de respaldo.', e);
+    }
+  }
+
+  // ---- External-site popup --------------------------------------------------------------
+  openPopup(partner, tile) {
+    this._returnFocus = tile;
+    this._focusDialog = true;
+    this.setState({ popup: partner });
+  }
+
+  closePopup() {
+    this.setState({ popup: null });
+    if (this._returnFocus) this._returnFocus.focus();
+  }
+
+  setupPopupKeys() {
+    const onKey = (e) => {
+      if (!this.state.popup) return;
+      if (e.key === 'Escape') { e.preventDefault(); this.closePopup(); return; }
+      const dialog = document.getElementById('partner-dialog');
+      if (e.key !== 'Tab' || !dialog) return;
+      const items = Array.from(dialog.querySelectorAll('button, a[href]'));
+      const i = items.indexOf(document.activeElement);
+      const edge = e.shiftKey ? i <= 0 : (i === -1 || i === items.length - 1);
+      if (edge) { e.preventDefault(); items[e.shiftKey ? items.length - 1 : 0].focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    this._cleanup.push(() => document.removeEventListener('keydown', onKey));
   }
 
   componentDidMount() {
@@ -253,10 +279,15 @@ class Component extends DCLogic {
     this.applyLang(stored);
     if (stored !== this.state.lang) this.setState({ lang: stored });
     this.setupReveal();
+    this.setupPopupKeys();
     this.loadPartnersData();
   }
 
-  componentDidUpdate() { this.applyLang(this.state.lang); }
+  componentDidUpdate() {
+    this.applyLang(this.state.lang);
+    const first = this._focusDialog && document.querySelector('#partner-dialog button');
+    if (first) { this._focusDialog = false; first.focus(); }
+  }
   componentWillUnmount() { this._cleanup.forEach((fn) => fn()); }
 
   applyLang(lang) {
@@ -305,28 +336,34 @@ class Component extends DCLogic {
     const idle = { bg: 'transparent', color: '#8A97A6', shadow: 'none' };
     const es = lang === 'es' ? active : idle;
     const en = lang === 'en' ? active : idle;
-    const L = lang === 'en' ? 'en' : 'es';
-    const partnerCards = (this.state.partners || []).map((p) => {
-      const products = (this.state.products || []).filter((it) => it.partner && it.partner === p.id).map((it) => ({ name: it.title }));
-      const isNew = p.badge === 'new';
-      const isComing = p.badge === 'coming_soon';
-      return {
-        name: p.name,
-        logo: p.logo || '',
-        website: p.website || '',
-        address: p.address || '',
-        description: (p.description && (p.description[L] || p.description.es)) || '',
-        badgeLabel: isNew ? (L === 'en' ? 'New' : 'Nuevo') : (isComing ? (L === 'en' ? 'Coming soon' : 'Próximamente') : ''),
-        badgeBg: isNew ? 'rgba(37,99,235,0.1)' : '#FEF3C7',
-        badgeColor: isNew ? '#2563EB' : '#92400E',
-        products,
-        hasProducts: products.length > 0
-      };
-    });
+    const isEn = lang === 'en';
+    const siteTitle = (name) => isEn ? name + ' website' : 'Sitio web de ' + name;
+    const partnerCards = (this.state.partners || []).map((p) => ({
+      name: p.name,
+      logo: p.logo,
+      noLogo: !p.logo,
+      website: p.website,
+      noWebsite: !p.website,
+      label: siteTitle(p.name),
+      open: (e) => this.openPopup(p, e.currentTarget)
+    }));
+    const popup = this.state.popup;
+    const name = popup ? popup.name : '';
     return {
       partnerCards,
-      productsLabel: L === 'en' ? 'Products' : 'Productos',
-      websiteLabel: L === 'en' ? 'Visit website' : 'Visitar sitio web',
+      hasPartners: partnerCards.length > 0,
+      popupOpen: !!popup,
+      popupUrl: popup ? popup.website : '',
+      popupTitle: siteTitle(name),
+      popupBody: isEn
+        ? 'The information you will find next is created and managed by ' + name + '. Its content is independent of Biofactor, so we do not assume responsibility for it.'
+        : 'La información que encontrará a continuación es elaborada y gestionada por ' + name + '. Sus contenidos son independientes de Biofactor, por lo que no asumimos responsabilidad sobre ellos.',
+      backLabel: isEn ? 'Go back' : 'Volver',
+      continueLabel: isEn ? 'Continue to site' : 'Continuar al sitio',
+      closePopup: () => this.closePopup(),
+      overlayClick: (e) => { if (e.target === e.currentTarget) this.closePopup(); },
+      // diferido: el enlace abre la pestaña antes de que se quite el popup
+      continueToSite: () => setTimeout(() => this.closePopup(), 0),
       setEs: () => this.setLang('es'),
       setEn: () => this.setLang('en'),
       menuOpen: !!this.state.menuOpen,

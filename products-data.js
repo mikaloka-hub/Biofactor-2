@@ -79,7 +79,6 @@ export function rowsToCategories(records) {
     }
     byKey[key].items.push({
       title: r.title,
-      partner: (r.partner_id || '').trim().toLowerCase(),
       status: (r.status || '').trim() || undefined,
       pdf: (r.pdf_url || '').trim(),
       // GTIN (código de producto). Es un dato distinto del GLN (código de ubicación/empresa),
@@ -106,28 +105,27 @@ export async function fetchSheetData(csvUrl) {
   return cats;
 }
 
-// Partners ("socios" tab). Columns: partner_id, name, logo_url, website_url, description_es, description_en, badge, direccion.
+// Only http(s) links are clickable; a bare domain ("www.kedrion.com") gets https://.
+function normalizeWebsiteUrl(url) {
+  const u = (url || '').trim();
+  if (/^https?:\/\/\S+$/i.test(u)) return u;
+  return /^([\p{L}\p{N}-]+\.)+\p{L}{2,}([/?#]\S*)?$/u.test(u) ? 'https://' + u : '';
+}
+
+// Partners ("socios" tab). Columns used: name, logo_url, website_url (others are ignored).
+// Returns [] for a valid sheet with no partners; throws if the response is not that sheet.
 export async function fetchPartners(csvUrl) {
   const res = await fetch(csvUrl, { cache: 'no-store' });
   if (!res.ok) throw new Error('Partners fetch failed: ' + res.status);
-  const records = parseCsv(await res.text());
-  const partners = [];
-  for (const r of records) {
-    const id = (r.partner_id || '').trim().toLowerCase();
-    const name = (r.name || '').trim();
-    if (!id || !name) continue;
-    const website = (r.website_url || '').trim();
-    const badge = (r.badge || '').trim().toLowerCase();
-    partners.push({
-      id,
-      name,
+  const text = await res.text();
+  // parseCsv only returns data rows, so the header is checked here (rejects e.g. a sign-in page).
+  const header = text.split(/[\r\n]/)[0].split(',').map((h) => h.replace(/"/g, '').trim());
+  if (!header.includes('name')) throw new Error('Partners response is not the expected CSV');
+  return parseCsv(text)
+    .filter((r) => r.name)
+    .map((r) => ({
+      name: r.name,
       logo: normalizeImageUrl(r.logo_url),
-      website: /^https?:\/\//i.test(website) ? website : '',
-      description: { es: r.description_es || '', en: r.description_en || r.description_es || '' },
-      address: (r.direccion || '').trim(),
-      badge: (badge === 'new' || badge === 'coming_soon') ? badge : ''
-    });
-  }
-  if (!partners.length) throw new Error('Partners sheet returned no valid rows');
-  return partners;
+      website: normalizeWebsiteUrl(r.website_url)
+    }));
 }
